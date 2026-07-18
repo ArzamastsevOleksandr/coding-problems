@@ -9,38 +9,36 @@ class Cp01_ProductOfAllOtherElements {
         }
 
         fun productWithoutDivision(input: List<Int>): List<Int> = run {
-            val productSuffixes = mutableListOf<Int>()
-            input.forEachIndexed { index, element ->
-                if (productSuffixes.isEmpty()) {
-                    productSuffixes.add(element)
+            val productPrefixes = MutableList(input.size) { 0 }
+            for (index in input.indices) {
+                productPrefixes[index] = if (index == 0) {
+                    input[index]
                 } else {
-                    productSuffixes.add(element * productSuffixes[index - 1])
+                    input[index] * productPrefixes[index - 1]
                 }
             }
 
-            val reversedInput = input.reversed()
-            var productPrefixes = mutableListOf<Int>()
-            reversedInput.forEachIndexed { index, element ->
-                if (productPrefixes.isEmpty()) {
-                    productPrefixes.add(element)
+            val productSuffixes = MutableList(input.size) { 0 }
+            for (index in input.indices.reversed()) {
+                productSuffixes[index] = if (index == input.size - 1) {
+                    input[index]
                 } else {
-                    productPrefixes.add(element * productPrefixes[index - 1])
+                    input[index] * productSuffixes[index + 1]
                 }
             }
-            productPrefixes = productPrefixes.reversed().toMutableList()
 
             input.indices.map { index ->
                 when (index) {
                     0 -> {
-                        productPrefixes[1]
+                        productSuffixes[1]
                     }
 
                     input.size - 1 -> {
-                        productSuffixes[input.size - 2]
+                        productPrefixes[input.size - 2]
                     }
 
                     else -> {
-                        productSuffixes[index - 1] * productPrefixes[index + 1]
+                        productPrefixes[index - 1] * productSuffixes[index + 1]
                     }
                 }
             }
