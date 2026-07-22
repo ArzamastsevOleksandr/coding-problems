@@ -1,6 +1,6 @@
 package org.example.cp01_arrays
 
-class Cp01_ProductOfAllOtherElements {
+class Cp01_01_ProductOfAllOtherElements {
     companion object {
         fun productWithDivision(input: List<Int>): List<Int> = run {
             val totalProduct = input.reduce { currentProduct, nextNumber -> currentProduct * nextNumber }
